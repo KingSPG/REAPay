@@ -1,0 +1,10 @@
+services:
+  reapay-core:
+    build: .
+    command: ["doctor"]
+    read_only: true
+    network_mode: "none"
+    mem_limit: 512m
+    pids_limit: 32
+    security_opt:
+      - no-new-privileges:true

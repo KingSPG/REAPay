@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reapay"
+version = "2.0.0"
+description = "REAPay — Reverse Engineer Anything. Reimagine Everything. Universal AI-powered Python reverse engineering and software intelligence framework."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "REAPay Engineering Team" }]
+keywords = [
+  "reverse-engineering",
+  "binary-analysis",
+  "ai-model-inspection",
+  "sdk-generator",
+  "protocol-analysis",
+  "cryptography-audit",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Code Generators",
+]
+dependencies = []
+
+[project.optional-dependencies]
+binary = ["capstone>=5.0", "lief>=0.14"]
+ai = ["safetensors>=0.4", "onnx>=1.16", "httpx>=0.27"]
+network = ["scapy>=2.5"]
+server = ["fastapi>=0.111", "uvicorn>=0.30", "pydantic>=2.7", "sqlalchemy>=2.0"]
+dev = ["pytest>=8.0", "hypothesis>=6.100", "mypy>=1.10"]
+all = [
+  "capstone>=5.0",
+  "lief>=0.14",
+  "safetensors>=0.4",
+  "onnx>=1.16",
+  "httpx>=0.27",
+  "scapy>=2.5",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+  "sqlalchemy>=2.0",
+]
+
+[project.scripts]
+reapay = "reapay.cli:cli_entrypoint"
+
+[tool.setuptools.packages.find]
+include = ["reapay*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

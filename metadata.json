@@ -1,0 +1,6 @@
+{
+  "name": "REAPay",
+  "description": "An advanced AI-powered Python framework for reverse engineering, software intelligence and automated development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
